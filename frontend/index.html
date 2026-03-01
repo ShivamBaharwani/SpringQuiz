@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="min-h-screen flex items-center justify-center">
+    <div class="text-center space-y-3">
+      <div class="text-2xl font-semibold">Quiz App</div>
+      <div class="text-slate-400">Redirecting…</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { redirectFromIndex } from './js/router.js';
+    redirectFromIndex();
+  </script>
+</body>
+</html>

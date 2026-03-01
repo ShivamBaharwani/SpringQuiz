@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/quiz_platform_db
+  #   username: postgres
+  #   password: Shiv22@
+
+    jpa:
+    hibernate:
+      ddl-auto: validate  # for table creation
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+    flyway:
+    enabled: true
+jwt:
+  secret: "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_MIN_32_CHARS"
+  expirationMs: 86400000

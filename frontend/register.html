@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Register • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div id="app" class="min-h-screen grid place-items-center px-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/40 p-6 shadow-xl">
+      <div class="mb-6">
+        <h1 class="text-2xl font-semibold">Create account</h1>
+        <p class="text-slate-400 text-sm mt-1">Register to access the platform.</p>
+      </div>
+
+<form id="registerForm" class="space-y-4">
+
+  <div>
+    <label class="text-sm text-slate-300">Email</label>
+    <input id="email" type="email" required
+      class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-300">Password</label>
+    <input id="password" type="password" required minlength="6"
+      class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+  </div>
+
+  <div>
+    <label class="text-sm text-slate-300">Role</label>
+    <select id="role" required
+      class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600">
+      <option value="USER">USER</option>
+      <option value="QUIZ_CREATOR">QUIZ_CREATOR</option>
+    </select>
+  </div>
+
+  <button type="submit"
+    class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-3 font-medium">
+    Create account
+  </button>
+
+  <div class="text-sm text-slate-400 text-center">
+    Already have an account?
+    <a href="./login.html" class="text-indigo-400 hover:text-indigo-300">Login</a>
+  </div>
+
+</form>
+
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/register.js"></script>
+</body>
+</html>

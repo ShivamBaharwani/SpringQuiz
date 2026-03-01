@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Manage Questions • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-indigo-600 grid place-items-center font-bold">Q</div>
+        <div>
+          <div class="font-semibold leading-tight">Question Manager</div>
+          <div class="text-xs text-slate-400">Add / view questions</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="backBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+          Back
+        </button>
+        <button id="logoutBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 space-y-6">
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-semibold">Manage Questions</h1>
+          <p class="text-slate-400 text-sm mt-1">
+            Quiz ID: <span id="quizIdLabel" class="text-slate-200 font-medium">-</span>
+          </p>
+          <p class="text-xs text-slate-500 mt-2">
+            Note: USER role cannot access this screen.
+          </p>
+        </div>
+
+        <div class="text-xs text-slate-400 border border-slate-800 rounded-xl px-3 py-2">
+          <span id="whoami">-</span> • <span id="role">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+        <h2 class="text-lg font-semibold">Add Question</h2>
+        <p class="text-sm text-slate-400 mt-1">Uses POST /quizzes/&lt;quizId&gt;/questions</p>
+
+        <form id="questionForm" class="mt-5 space-y-4">
+          <div>
+            <label class="text-sm text-slate-300">Question Text</label>
+            <textarea id="questionText" required rows="3"
+              class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600"></textarea>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="text-sm text-slate-300">Option A</label>
+              <input id="optionA" required
+                class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Option B</label>
+              <input id="optionB" required
+                class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Option C</label>
+              <input id="optionC" required
+                class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Option D</label>
+              <input id="optionD" required
+                class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="text-sm text-slate-300">Correct Option</label>
+              <select id="correctOption" required
+                class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+              <p class="text-xs text-slate-500 mt-2">Used only for scoring. Not shown to users during attempt.</p>
+            </div>
+
+            <div class="flex items-end">
+              <button type="submit"
+                class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-3 font-medium">
+                Add Question
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">Questions</h2>
+            <p class="text-sm text-slate-400 mt-1">Uses GET /quizzes/&lt;quizId&gt;/questions</p>
+          </div>
+
+          <button id="refreshQuestionsBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+            Refresh
+          </button>
+        </div>
+
+        <div id="questionsState" class="mt-4 rounded-2xl border border-slate-800 bg-slate-900/30 p-4 text-slate-300">
+          Loading…
+        </div>
+
+        <div id="questionsList" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/pages/questions.js"></script>
+</body>
+</html>

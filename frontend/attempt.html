@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Attempt Quiz • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-indigo-600 grid place-items-center font-bold">Q</div>
+        <div>
+          <div class="font-semibold leading-tight">Attempt Quiz</div>
+          <div class="text-xs text-slate-400">Timer + auto submit</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="timerPill" class="text-xs text-slate-200 border border-slate-700 rounded-xl px-3 py-2">
+          Loading timer…
+        </div>
+        <button id="exitBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+          Exit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 space-y-6">
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <h1 id="quizTitle" class="text-2xl font-semibold">Loading…</h1>
+          <p class="text-slate-400 text-sm mt-1">
+            Quiz ID: <span id="quizIdLabel" class="text-slate-200 font-medium">-</span>
+          </p>
+        </div>
+
+        <div class="text-xs text-slate-400 border border-slate-800 rounded-xl px-3 py-2">
+          <span id="whoami">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex items-center justify-between gap-3">
+        <div class="text-sm text-slate-400">
+          Question <span id="qIndex">1</span> / <span id="qTotal">-</span>
+        </div>
+        <div class="text-xs text-slate-400">
+          Question timer: <span id="qTimer" class="text-slate-200 font-medium">--:--</span>
+        </div>
+      </div>
+
+      <div class="mt-4 h-2 w-full rounded-full bg-slate-900 overflow-hidden">
+        <div id="progressBar" class="h-2 w-0 bg-indigo-600 transition-all"></div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <div id="questionText" class="text-lg font-medium">Loading question…</div>
+
+      <div class="mt-5 grid gap-3">
+        <button class="optBtn text-left rounded-2xl border border-slate-800 bg-slate-950 px-4 py-4 hover:bg-slate-900 transition" data-opt="A">
+          <div class="text-xs text-slate-500">Option A</div>
+          <div id="optA" class="mt-1">-</div>
+        </button>
+        <button class="optBtn text-left rounded-2xl border border-slate-800 bg-slate-950 px-4 py-4 hover:bg-slate-900 transition" data-opt="B">
+          <div class="text-xs text-slate-500">Option B</div>
+          <div id="optB" class="mt-1">-</div>
+        </button>
+        <button class="optBtn text-left rounded-2xl border border-slate-800 bg-slate-950 px-4 py-4 hover:bg-slate-900 transition" data-opt="C">
+          <div class="text-xs text-slate-500">Option C</div>
+          <div id="optC" class="mt-1">-</div>
+        </button>
+        <button class="optBtn text-left rounded-2xl border border-slate-800 bg-slate-950 px-4 py-4 hover:bg-slate-900 transition" data-opt="D">
+          <div class="text-xs text-slate-500">Option D</div>
+          <div id="optD" class="mt-1">-</div>
+        </button>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="nextBtn" class="flex-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-3 font-medium">
+          Next
+        </button>
+        <button id="submitBtn" class="flex-1 rounded-xl border border-emerald-800 bg-emerald-900/30 hover:bg-emerald-900/40 transition px-4 py-3 font-medium">
+          Submit Quiz
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-4">
+        We will only show score after submit (no answers reveal).
+      </p>
+    </section>
+
+    <section id="resultBox" class="hidden rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <h2 class="text-xl font-semibold">Result</h2>
+      <p class="text-slate-400 text-sm mt-1">Score only (no correct answers shown)</p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+          <div class="text-xs text-slate-500">Score</div>
+          <div id="scoreVal" class="text-3xl font-semibold mt-2">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+          <div class="text-xs text-slate-500">Total Questions</div>
+          <div id="totalVal" class="text-3xl font-semibold mt-2">0</div>
+        </div>
+      </div>
+
+      <button id="backToDashBtn" class="mt-6 w-full rounded-xl border border-slate-700 px-4 py-3 hover:bg-slate-900 transition">
+        Back to Dashboard
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="./js/pages/attempt.js"></script>
+</body>
+</html>

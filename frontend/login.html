@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Login • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div id="app" class="min-h-screen grid place-items-center px-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/40 p-6 shadow-xl">
+      <div class="mb-6">
+        <h1 class="text-2xl font-semibold">Welcome back</h1>
+        <p class="text-slate-400 text-sm mt-1">Login using your email and password.</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="text-sm text-slate-300">Email</label>
+          <input id="email" type="email" required
+            class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+        </div>
+        <div>
+          <label class="text-sm text-slate-300">Password</label>
+          <input id="password" type="password" required
+            class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-3 font-medium">
+          Login
+        </button>
+
+        <div class="text-sm text-slate-400 text-center">
+          No account?
+          <a href="./register.html" class="text-indigo-400 hover:text-indigo-300">Create one</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/login.js"></script>
+</body>
+</html>

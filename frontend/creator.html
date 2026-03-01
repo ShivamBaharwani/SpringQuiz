@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./css/app.css" />
+
+  <title>Quiz Creator Dashboard • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-indigo-600 grid place-items-center font-bold">Q</div>
+        <div>
+          <div class="font-semibold leading-tight">Quiz App</div>
+          <div class="text-xs text-slate-400">QUIZ_CREATOR Dashboard</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="logoutBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 space-y-6">
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-semibold">Quiz Creator Dashboard</h1>
+          <p class="text-slate-400 mt-1 text-sm">Manage quizzes using existing backend APIs.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="text-xs text-slate-400 border border-slate-800 rounded-xl px-3 py-2">
+            <span id="whoami">-</span> • <span id="role">-</span>
+          </div>
+          <button id="openCreateModal" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-2 font-medium">Create Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h2 class="text-lg font-semibold">Quizzes</h2>
+          <span id="quizCount" class="text-xs text-slate-400 border border-slate-800 rounded-xl px-2 py-1">0</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="searchInput" type="text" placeholder="Search by title / id..."
+            class="w-full sm:w-72 rounded-xl bg-slate-950 border border-slate-800 px-4 py-2 outline-none focus:border-slate-600" />
+          <button id="refreshBtn" class="rounded-xl border border-slate-700 px-4 py-2 hover:bg-slate-900 transition">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <div id="listState" class="rounded-2xl border border-slate-800 bg-slate-900/30 p-6 text-slate-300">
+        Loading quizzes…
+      </div>
+
+      <div id="quizGrid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <div id="createModal" class="fixed inset-0 hidden z-[9999]">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative min-h-screen grid place-items-center px-4">
+      <div class="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-950 p-6 shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-lg font-semibold">Create Quiz</div>
+            <div class="text-sm text-slate-400 mt-1">Title + Duration (in minutes)</div>
+          </div>
+          <button id="closeCreateModal" class="rounded-xl border border-slate-800 px-3 py-2 hover:bg-slate-900 transition">✕</button>
+        </div>
+
+        <form id="createQuizForm" class="mt-5 space-y-4">
+          <div>
+            <label class="text-sm text-slate-300">Title</label>
+            <input id="quizTitle" required
+              class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Duration (minutes)</label>
+            <input id="quizDuration" type="number" min="1" required
+              class="mt-1 w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 outline-none focus:border-slate-600" />
+          </div>
+
+          <button type="submit"
+            class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 transition px-4 py-3 font-medium">
+            Create
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/creator.js"></script>
+</body>
+</html>

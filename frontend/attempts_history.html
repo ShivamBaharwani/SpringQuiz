@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/app.css" />
+  <title>Attempts History • Quiz App</title>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="px-4 py-4 border-b border-slate-900">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div>
+        <div class="text-slate-400 text-sm">Quiz Platform</div>
+        <h1 id="pageTitle" class="text-xl font-semibold">Attempts History</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="rounded-xl border border-slate-800 px-4 py-2 hover:bg-slate-900 transition">
+          Dashboard
+        </a>
+        <button id="logoutBtn" class="rounded-xl bg-slate-800 px-4 py-2 hover:bg-slate-700 transition">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <div id="state" class="text-slate-400 mb-4">Loading...</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+    <div class="text-sm text-slate-400">Average Score</div>
+    <div id="avgScore" class="text-2xl font-semibold mt-1">-</div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+    <div class="text-sm text-slate-400">Highest Score</div>
+    <div id="bestScore" class="text-2xl font-semibold mt-1">-</div>
+    <div id="bestUser" class="text-sm text-slate-400 mt-1"></div>
+  </div>
+</div>
+
+    <div class="overflow-auto rounded-2xl border border-slate-800 bg-slate-900/40">
+      <table class="w-full text-left">
+        <thead class="text-slate-400 text-sm border-b border-slate-800">
+          <tr>
+            <th class="py-3 px-3">Username</th>
+            <th class="py-3 px-3">Score</th>
+            <th class="py-3 px-3">Started</th>
+            <th class="py-3 px-3">Submitted</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/attempts_history.js"></script>
+</body>
+</html>
