@@ -1,4 +1,4 @@
-# QuizApp — First Release
+# QuizApp
 
 A full-stack quiz platform built with Spring Boot and a lightweight, framework-free frontend. The backend exposes a role-based REST API secured with JWT. The frontend is a modular ES module application that communicates with the API using the Fetch API.
 
